@@ -1,0 +1,376 @@
+<section class="admin-project-form">
+
+  <div class="container">
+
+    <div class="page-header">
+
+      <div>
+
+        <span class="subtitle">
+          PROJECT MANAGEMENT
+        </span>
+
+        <h1>
+
+  @if (isEditMode) {
+
+    Edit Project
+
+  } @else {
+
+    Add Project
+
+  }
+
+</h1>
+
+      </div>
+
+    </div>
+
+
+    <div class="form-card">
+
+      <form
+        [formGroup]="projectForm"
+        (ngSubmit)="onSubmit()">
+
+
+        <div class="row g-4">
+
+
+          <!-- Title -->
+
+          <div class="col-md-6">
+
+            <label>
+              Project Title *
+            </label>
+
+            <input
+              type="text"
+              formControlName="title"
+              class="form-control"
+              placeholder="Example: Luxury Villa">
+
+          </div>
+
+
+          <!-- Slug -->
+
+          <div class="col-md-6">
+
+            <label>
+              Slug *
+            </label>
+
+            <input
+              type="text"
+              formControlName="slug"
+              class="form-control"
+              placeholder="luxury-villa">
+
+          </div>
+
+
+          <!-- Category -->
+
+          <div class="col-md-6">
+
+            <label>
+              Category *
+            </label>
+
+            <!-- <input
+              type="text"
+              formControlName="category"
+              class="form-control"
+              placeholder="Residential"> -->
+              <select
+  formControlName="category"
+  class="form-select">
+
+  <option value="">Select Category</option>
+  <option value="Residential">Residential</option>
+  <option value="Commercial">Commercial</option>
+  <option value="Industrial">Industrial</option>
+  <option value="Infrastructure">Infrastructure</option>
+  <option value="Road Construction">Road Construction</option>
+  <option value="Other">Other</option>
+
+</select>
+
+          </div>
+          
+
+
+          <!-- Service -->
+
+        <div class="col-md-6">
+
+  <label>
+    Service *
+  </label>
+
+  <select
+    formControlName="serviceId"
+    class="form-select">
+
+    <option [ngValue]="null">
+      Select Service
+    </option>
+
+    @for (service of services; track service.id) {
+
+      <option [ngValue]="service.id">
+        {{ service.name }}
+      </option>
+
+    }
+
+  </select>
+
+</div>
+
+
+          <!-- Location -->
+
+          <div class="col-md-6">
+
+            <label>
+              Location *
+            </label>
+
+            <input
+              type="text"
+              formControlName="location"
+              class="form-control"
+              placeholder="Pune">
+
+          </div>
+
+
+          <!-- Client -->
+
+          <div class="col-md-6">
+
+            <label>
+              Client
+            </label>
+
+            <input
+              type="text"
+              formControlName="client"
+              class="form-control"
+              placeholder="ABC Developers">
+
+          </div>
+
+
+          <!-- Duration -->
+
+          <div class="col-md-6">
+
+            <label>
+              Duration
+            </label>
+
+            <input
+              type="text"
+              formControlName="duration"
+              class="form-control"
+              placeholder="10 Months">
+
+          </div>
+
+
+          <!-- Completed On -->
+
+          <div class="col-md-6">
+
+            <label>
+              Completed On
+            </label>
+
+            <input
+              type="date"
+              formControlName="completedOn"
+              class="form-control">
+
+          </div>
+
+
+          <!-- Short Description -->
+
+          <div class="col-12">
+
+            <label>
+              Short Description *
+            </label>
+
+            <textarea
+              rows="3"
+              formControlName="shortDescription"
+              class="form-control"
+              placeholder="Short project description">
+            </textarea>
+
+          </div>
+
+
+          <!-- Description -->
+
+          <div class="col-12">
+
+            <label>
+              Description *
+            </label>
+
+            <textarea
+              rows="6"
+              formControlName="description"
+              class="form-control"
+              placeholder="Complete project description">
+            </textarea>
+
+          </div>
+
+
+          <!-- Cover Image -->
+
+         <div class="col-md-8">
+
+  <label>
+    Cover Image
+  </label>
+
+  <input
+    type="file"
+    class="form-control"
+    accept="image/jpeg,image/png,image/webp"
+    (change)="onCoverSelected($event)">
+
+</div>
+@if (coverPreview) {
+
+  <div class="col-12">
+
+    <div class="image-preview">
+
+      <img
+        [src]="coverPreview"
+        alt="Cover Preview">
+
+    </div>
+
+  </div>
+
+}
+
+
+          <!-- Display Order -->
+
+          <div class="col-md-4">
+
+            <label>
+              Display Order
+            </label>
+
+            <input
+              type="number"
+              formControlName="displayOrder"
+              class="form-control">
+
+          </div>
+
+
+          <!-- Featured -->
+
+          <div class="col-12">
+
+            <div class="form-check">
+
+              <input
+                type="checkbox"
+                formControlName="isFeatured"
+                class="form-check-input"
+                id="featured">
+
+              <label
+                class="form-check-label"
+                for="featured">
+
+                Featured Project
+
+              </label>
+
+            </div>
+
+          </div>
+
+
+          <!-- Error -->
+
+          @if (errorMessage) {
+
+            <div class="col-12">
+
+              <div class="error-message">
+                {{ errorMessage }}
+              </div>
+
+            </div>
+
+          }
+
+
+          <!-- Buttons -->
+
+          <div class="col-12">
+
+            <div class="form-actions">
+
+              <button
+                type="button"
+                class="secondary-btn"
+                (click)="cancel()">
+
+                Cancel
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="primary-btn"
+                [disabled]="saving">
+
+              @if (saving) {
+
+  Saving...
+
+} @else if (isEditMode) {
+
+  Update Project
+
+} @else {
+
+  Save Project
+
+}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
